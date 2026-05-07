@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dao.XuankejiluDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.entity.XuankejiluEntity" id="xuankejiluMap">
+        <result property="kechengmingcheng" column="kechengmingcheng"/>
+        <result property="kechengleibie" column="kechengleibie"/>
+        <result property="kechengtupian" column="kechengtupian"/>
+        <result property="xuankeshijian" column="xuankeshijian"/>
+        <result property="xueshengxuehao" column="xueshengxuehao"/>
+        <result property="xueshengxingming" column="xueshengxingming"/>
+        <result property="zhuanye" column="zhuanye"/>
+        <result property="nianji" column="nianji"/>
+    </resultMap>
+
+	<select id="selectListVO"
+		resultType="com.entity.vo.XuankejiluVO" >
+		SELECT * FROM xuankejilu  xuankejilu         
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectVO"
+		resultType="com.entity.vo.XuankejiluVO" >
+		SELECT  xuankejilu.* FROM xuankejilu  xuankejilu 	
+ 		<where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+
+    <select id="selectListView"
+		resultType="com.entity.view.XuankejiluView" >
+
+		SELECT  xuankejilu.* FROM xuankejilu  xuankejilu 	        
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.entity.view.XuankejiluView" >
+		SELECT * FROM xuankejilu  xuankejilu <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+
+
+</mapper>
